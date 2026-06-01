@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula - Menu Lateral</title>
+    <style>
+        /* --- CSS --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        /* Ícone do Menu (Hambúrguer) */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: left 0.3s ease;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Menu Lateral */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: #1a1a1a;
+            color: white;
+            transition: left 0.3s ease;
+            padding-top: 60px;
+            z-index: 1000;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 20px;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 12px 15px;
+            color: #ccc;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 5%;
+            display: block;
+            transition: none;
+            max-width: 800px;
+        }
+
+        /* --- Título da Página --- */
+        .main-content h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* --- Cronômetro --- */
+        .timer-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .timer-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .timer {
+            font-size: 48px;
+            font-weight: 700;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 2px;
+        }
+
+        .timer-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .timer-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+
+        .timer-btn.start {
+            background-color: white;
+            color: #667eea;
+        }
+
+        .timer-btn.reset {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .timer-btn:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        /* --- Seção de Exercícios --- */
+        .exercise-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .exercise-section h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exercise-section h2::before {
+            content: "🎤";
+        }
+
+        .exercise-list {
+            list-style: none;
+        }
+
+        .exercise-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .exercise-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exercise-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .exercise-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* --- Seção de Músicas --- */
+        .music-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .music-section h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-section h2::before {
+            content: "🎵";
+        }
+
+        .music-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .music-item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .music-item:hover {
+            background-color: #f0f2f5;
+            border-color: #ddd;
+        }
+
+        .music-item.selected {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        .music-info {
+            flex: 1;
+        }
+
+        .music-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .music-details {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .music-duration {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* --- Botão Iniciar --- */
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        /* --- Quando o menu está aberto --- */
+        .sidebar.active {
+            left: 0;
+        }
+
+        .menu-toggle.active {
+            left: 260px;
+        }
+
+        /* Animação do "X" no ícone */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -100%;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle.active {
+                left: 310px;
+            }
+
+            .timer {
+                font-size: 36px;
+            }
+
+            .music-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .music-duration {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ícone do Menu -->
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu Lateral -->
+    <nav class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="menu.html">Início</a></li>
+            <li><a href="clientes.html">Alunos</a></li>
+            <li><a href="material.html">Material</a></li>
+            <li><a href="agendamento.html">Agendamento</a></li>
+            <li><a href="financeiro.html">Financeiro</a></li>
+            <li><a href="aula.html">Aula</a></li>
+            <li><a href="configuracoes.html">Configurações</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+            <li><a href="index.html">Sair</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content" id="mainContent">
+        <h1>Aula de Canto - Flavio Gomes</h1>
+
+        <!-- Cronômetro -->
+        <div class="timer-container">
+            <div class="timer-label">Cronômetro</div>
+            <div class="timer" id="timer">00:00:00</div>
+            <div class="timer-buttons">
+                <button class="timer-btn start" id="startBtn" onclick="toggleTimer()">Iniciar</button>
+                <button class="timer-btn reset" onclick="resetTimer()">Reiniciar</button>
+            </div>
+        </div>
+
+        <!-- Exercícios de Aquecimento Vocal -->
+        <div class="exercise-section">
+            <h2>Aquecimento Vocal</h2>
+            <ul class="exercise-list">
+                <li class="exercise-item">
+                    <strong>Exercício 1: Zumbido (Humming)</strong>
+                    <p>Faça o som "mmmmm" começando grave e subindo gradualmente. Mantenha a boca fechada, vibrando nos lábios. Repita 5 vezes.</p>
+                </li>
+                <li class="exercise-item">
+                    <strong>Exercício 2: Escalas Ascendentes</strong>
+                    <p>Cante a vogal "A"subindo de meio em meio tom. Doe "A-E-I-O-U" em diferentes notas. Desça lentamente.</p>
+                </li>
+                <li class="exercise-item">
+                    <strong>Exercício 3: Lip Trills (Fluttering)</strong>
+                    <p>Faça o som de "brrr" com os lábios vibrando, subindo e descendo nas escalas. Ótimo para relaxar as cordas vocais.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Repertório de Músicas -->
+        <div class="music-section">
+            <h2>Escolha uma Música</h2>
+            <div class="music-list">
+                <div class="music-item" onclick="selectMusic(this)">
+                    <div class="music-info">
+                        <div class="music-name">Churrasco de Primeira</div>
+                        <div class="music-details">Marília Mendonça • Tom: Dó (Am)</div>
+                    </div>
+                    <div class="music-duration">3:24</div>
+                </div>
+                <div class="music-item" onclick="selectMusic(this)">
+                    <div class="music-info">
+                        <div class="music-name">Todo Mundo Vai Saber</div>
+                        <div class="music-details">João Neto & Frederico • Tom: Fá (Gm)</div>
+                    </div>
+                    <div class="music-duration">2:58</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão Iniciar Aula -->
+        <button class="start-btn" onclick="startClass()">Iniciar Aula Agora</button>
+
+    </main>
+
+    <script>
+        // --- JavaScript --- //
+
+        // Menu Lateral
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                
+                sidebar.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Cronômetro
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+        const timerDisplay = document.getElementById('timer');
+        const startBtn = document.getElementById('startBtn');
+
+        function toggleTimer() {
+            if (isRunning) {
+                clearInterval(timerInterval);
+                startBtn.textContent = 'Iniciar';
+            } else {
+                timerInterval = setInterval(updateTimer, 1000);
+                startBtn.textContent = 'Pausar';
+            }
+            isRunning = !isRunning;
+        }
+
+        function updateTimer() {
+            seconds++;
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            timerDisplay.textContent = 
+                String(hrs).padStart(2, '0') + ':' + 
+                String(mins).padStart(2, '0') + ':' + 
+                String(secs).padStart(2, '0');
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            seconds = 0;
+            isRunning = false;
+            timerDisplay.textContent = '00:00:00';
+            startBtn.textContent = 'Iniciar';
+        }
+
+        // Seleção de Música
+        let selectedMusic = null;
+
+        function selectMusic(element) {
+            // Remove seleção anterior
+            document.querySelectorAll('.music-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Seleciona novo
+            element.classList.add('selected');
+            selectedMusic = element.querySelector('.music-name').textContent;
+        }
+
+        // Iniciar Aula
+        function startClass() {
+            if (!selectedMusic) {
+                alert('Por favor, selecione uma música antes de iniciar a aula!');
+                return;
+            }
+            
+            const timerValue = timerDisplay.textContent;
+            alert('🎤 Aula iniciada!\n\nMúsica: ' + selectedMusic + '\nTempo: ' + timerValue + '\n\nBom treino!');
+        }
+    </script>
+
+</body>
+</html>

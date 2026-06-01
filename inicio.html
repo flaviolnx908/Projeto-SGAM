@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Lateral Recuável</title>
+    <style>
+        /* --- CSS --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        /* Ícone do Menu (Hambúrguer) */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: left 0.3s ease;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Menu Lateral */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: #1a1a1a;
+            color: white;
+            transition: left 0.3s ease;
+            padding-top: 60px;
+            z-index: 1000;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 20px;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 12px 15px;
+            color: #ccc;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 5%;
+            display: block;
+            transition: none; 
+        }
+
+        /* --- Título da Página --- */
+        .main-content h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* --- Lista de Notificações --- */
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .notification-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .notification-message {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .notification-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* --- Botão de Excluir --- */
+        .delete-btn {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            margin-left: 15px;
+        }
+
+        .delete-btn:hover {
+            background-color: #cc0000;
+        }
+
+        /* --- Classe quando não há notificações --- */
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+
+        /* --- Classes de Estado (Ativadas pelo JS) --- */
+        
+        /* Quando o menu está aberto */
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* Move o ícone para dentro do menu quando aberto */
+        .menu-toggle.active {
+            left: 260px;
+        }
+
+        /* Animação do "X" no ícone */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -100%;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle.active {
+                left: 310px;
+            }
+            
+            .notification-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .delete-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ícone do Menu -->
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu Lateral -->
+    <nav class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="inicio.html">Início</a></li>
+            <li><a href="alunos.html">Rede</a></li>
+            <li><a href="material_aluno.html">Material</a></li>
+            <li><a href="agendamento_aluno.html">Agendamento</a></li>
+            <li><a href="financeiro_aluno.html">Financeiro</a></li>
+            <li><a href="configuracoes_aluno.html">Configurações</a></li>
+            <li><a href="perfil_aluno.html">Perfil</a></li>
+            <li><a href="index.html">Sair</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo da Página -->
+    <main class="main-content" id="mainContent">
+        <h1>Notificações</h1>
+        
+        <div class="notifications-list" id="notificationsList">
+            <!-- Notificação 1 -->
+            <div class="notification-item">
+                <div class="notification-content">
+                    <div class="notification-title">Novo agendamento</div>
+                    <div class="notification-message">João Silva agendou uma aula para amanhã às 14h.</div>
+                    <div class="notification-time">Há 5 minutos</div>
+                </div>
+                <button class="delete-btn" onclick="deleteNotification(this)">Excluir</button>
+            </div>
+
+            <!-- Notificação 2 -->
+            <div class="notification-item">
+                <div class="notification-content">
+                    <div class="notification-title">Pagamento recebido</div>
+                    <div class="notification-message">Maria Santos efetuou o pagamento de R$ 150,00.</div>
+                    <div class="notification-time">Há 2 horas</div>
+                </div>
+                <button class="delete-btn" onclick="deleteNotification(this)">Excluir</button>
+            </div>
+
+            <!-- Notificação 3 -->
+            <div class="notification-item">
+                <div class="notification-content">
+                    <div class="notification-title">Lembrete de aula</div>
+                    <div class="notification-message">Você tem uma aula marcada com Pedro agora.</div>
+                    <div class="notification-time">Há 1 dia</div>
+                </div>
+                <button class="delete-btn" onclick="deleteNotification(this)">Excluir</button>
+            </div>
+        </div>
+
+        <!-- Mensagem quando não há notificações -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <p>Você ainda não possui nenhuma notificação.</p>
+        </div>
+    </main>
+
+    <script>
+        // --- JavaScript --- //
+
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const notificationsList = document.getElementById('notificationsList');
+        const emptyState = document.getElementById('emptyState');
+
+        // Função para alternar o menu
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Fecha o menu se clicar fora dele
+        document.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                
+                sidebar.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Função para excluir notificação
+        function deleteNotification(button) {
+            // Remove a div da notificação
+            const notification = button.parentElement;
+            notification.remove();
+
+            // Verifica se ainda há notificações
+            const remainingNotifications = notificationsList.querySelectorAll('.notification-item');
+            
+            if (remainingNotifications.length === 0) {
+                notificationsList.style.display = 'none';
+                emptyState.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>

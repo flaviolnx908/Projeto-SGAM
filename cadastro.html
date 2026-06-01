@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Cadastro</title>
+    <style>
+        /* --- CSS --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Lado Esquerdo (Cor de Fundo) */
+        .left-side {
+            flex: 1;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .left-side h1 {
+            font-size: 3rem;
+            text-align: center;
+        }
+        
+        .left-side p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Lado Direito (Formulário) */
+        .right-side {
+            flex: 1;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Container do Formulário */
+        .register-form {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .register-form h2 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #38ef7d;
+        }
+
+        /* Espalhar campos em duas colunas */
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .input-group {
+            flex: 1;
+        }
+
+        /* Checkbox termos */
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .terms input {
+            margin-top: 3px;
+        }
+
+        .terms a {
+            color: #11998e;
+            text-decoration: none;
+        }
+
+        /* Botão */
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .extra-links {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .extra-links a {
+            color: #11998e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Mensagem de erro */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-group.error input {
+            border-color: #e74c3c;
+        }
+
+        .input-group.error .error-message {
+            display: block;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .left-side {
+                flex: 0.4;
+            }
+            
+            .left-side h1 {
+                font-size: 2rem;
+            }
+
+            .left-side p {
+                display: none;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lado Esquerdo -->
+    <div class="left-side">
+        <h1>Crie sua Conta</h1>
+        <p>Junte-se a nós hoje mesmo</p>
+    </div>
+
+    <!-- Lado Direito -->
+    <div class="right-side">
+        <form class="register-form" id="cadastroForm">
+            <h2>Cadastro de Auno</h2>
+            
+            <div class="input-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Seu nome completo" required>
+                <span class="error-message">Nome é obrigatório</span>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="dataNascimento">Data de Nascimento</label>
+                    <input type="date" id="dataNascimento" required>
+                    <span class="error-message">Data é obrigatória</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="celular">Celular</label>
+                <input type="tel" id="celular" placeholder="(00) 00000-0000" required>
+                <span class="error-message">Celular é obrigatório</span>
+            </div>
+
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+                <span class="error-message">E-mail inválido</span>
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Mínimo 6 caracteres" required>
+                <span class="error-message">Senha debe ter pelo menos 6 caracteres</span>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="termos" required>
+                <label for="termos">
+                    Eu aceito os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>
+                </label>
+            </div>
+
+            <button type="submit">Cadastrar</button>
+
+            <div class="extra-links">
+                <p>Já tem conta? <a href="index.html">Entrar</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        /* --- JavaScript --- */
+
+        const formulario = document.getElementById('cadastroForm');
+
+        formulario.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Pegar valores
+            const nome = document.getElementById('nome').value.trim();
+            const dataNascimento = document.getElementById('dataNascimento').value;
+            const email = document.getElementById('email').value.trim();
+            const senha = document.getElementById('senha').value;
+            const termos = document.getElementById('termos').checked;
+
+            // Variável de erro
+            let hasError = false;
+
+            // Validar Nome
+            if (nome.length < 3) {
+                showError('nome', true);
+                hasError = true;
+            } else {
+                showError('nome', false);
+            }
+
+            // Validar Data de Nascimento
+            if (!dataNascimento) {
+                showError('dataNascimento', true);
+                hasError = true;
+            } else {
+                // Verificar se tem 18 anos ou mais
+                const birthDate = new Date(dataNascimento);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const m = today.getMonth() - birthDate.getMonth();
+                
+                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+
+                if (age < 18) {
+                    alert("Você deve ter pelo menos 18 anos para se cadastrar.");
+                    hasError = true;
+                }
+                showError('dataNascimento', false);
+            }
+
+            // Validar Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('email', true);
+                hasError = true;
+            } else {
+                showError('email', false);
+            }
+
+            // Validar Senha
+            if (senha.length < 6) {
+                showError('senha', true);
+                hasError = true;
+            } else {
+                showError('senha', false);
+            }
+
+            // Se não houver erros
+            if (!hasError && termos) {
+                alert(`Cadastro realizado com sucesso!\n\nNome: ${nome}\nEmail: ${email}\nData: ${dataNascimento}`);
+                formulario.reset(); // Limpar formulário
+            }
+        });
+
+        // Função para mostrar/ocultar erros
+        function showError(inputId, show) {
+            const inputGroup = document.getElementById(inputId).parentElement;
+            if (show) {
+                inputGroup.classList.add('error');
+            } else {
+                inputGroup.classList.remove('error');
+            }
+        }
+    </script>
+
+</body>
+</html>

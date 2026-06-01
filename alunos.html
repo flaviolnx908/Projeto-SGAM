@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos</title>
+    <style>
+        /* --- CSS --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        /* Ícone do Menu (Hambúrguer) */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: left 0.3s ease;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Menu Lateral */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: #1a1a1a;
+            color: white;
+            transition: left 0.3s ease;
+            padding-top: 60px;
+            z-index: 1000;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 20px;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 12px 15px;
+            color: #ccc;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 5%;
+            display: block;
+            transition: none; 
+        }
+
+        /* --- Título da Página --- */
+        .main-content h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* --- Grid de Alunos --- */
+        .students-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        /* --- Círculo de Aluno --- */
+        .student-circle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .student-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .student-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .student-circle:hover .student-avatar {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .student-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .student-status {
+            font-size: 12px;
+            color: #28a745;
+            margin-top: 2px;
+        }
+
+        /* --- Cores dos Avatares --- */
+        .avatar-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .avatar-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .avatar-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .avatar-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .avatar-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+        /* --- Classes de Estado (Ativadas pelo JS) --- */
+        
+        /* Quando o menu está aberto */
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* Move o ícone para dentro do menu quando aberto */
+        .menu-toggle.active {
+            left: 260px;
+        }
+
+        /* Animação do "X" no ícone */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -100%;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle.active {
+                left: 310px;
+            }
+
+            .students-grid {
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ícone do Menu -->
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu Lateral -->
+    <nav class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="inicio.html">Início</a></li>
+            <li><a href="alunos.html">Rede</a></li>
+            <li><a href="material_aluno.html">Material</a></li>
+            <li><a href="agendamento_aluno.html">Agendamento</a></li>
+            <li><a href="financeiro_aluno.html">Financeiro</a></li>
+            <li><a href="configuracoes_aluno.html">Configurações</a></li>
+            <li><a href="perfil_aluno.html">Perfil</a></li>
+            <li><a href="index.html">Sair</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo da Página -->
+    <main class="main-content" id="mainContent">
+        <h1>Alunos</h1>
+        
+        <div class="students-grid">
+            <!-- Aluno 1 -->
+            <div class="student-circle" onclick="goToStudent('João Silva')">
+                <div class="student-avatar avatar-1">JS</div>
+                <div class="student-name">João Silva</div>
+                <div class="student-status">● Ativo</div>
+            </div>
+
+            <!-- Aluno 2 -->
+            <div class="student-circle" onclick="goToStudent('Maria Santos')">
+                <div class="student-avatar avatar-2">MS</div>
+                <div class="student-name">Maria Santos</div>
+                <div class="student-status">● Ativo</div>
+            </div>
+
+            <!-- Aluno 3 -->
+            <div class="student-circle" onclick="goToStudent('Pedro Oliveira')">
+                <div class="student-avatar avatar-3">PO</div>
+                <div class="student-name">Pedro Oliveira</div>
+                <div class="student-status">● Ativo</div>
+            </div>
+
+            <!-- Aluno 4 -->
+            <div class="student-circle" onclick="goToStudent('Ana Costa')">
+                <div class="student-avatar avatar-4">AC</div>
+                <div class="student-name">Ana Costa</div>
+                <div class="student-status">● Inativo</div>
+            </div>
+
+            <!-- Aluno 5 -->
+            <div class="student-circle" onclick="goToStudent('Lucas Rodrigues')">
+                <div class="student-avatar avatar-5">LR</div>
+                <div class="student-name">Lucas Rodrigues</div>
+                <div class="student-status">● Ativo</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- JavaScript --- //
+
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        // Função para alternar o menu
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Fecha o menu se clicar fora dele
+        document.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                
+                sidebar.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Função para ir para a página do aluno
+        function goToStudent(studentName) {
+            // Aqui você pode redirecionar para a página do aluno
+            // Exemplo: window.location.href = 'aluno.html?id=' + studentName;
+            
+            alert('Redirecionando para a página de: ' + studentName);
+            
+            // Exemplo de redirecionamento real:
+            // window.location.href = 'perfil-aluno.html?name=' + encodeURIComponent(studentName);
+        }
+    </script>
+
+</body>
+</html>
